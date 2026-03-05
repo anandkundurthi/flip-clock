@@ -1,17 +1,21 @@
-const timezoneSelect = document.getElementById("timezone")
-const themeToggle = document.getElementById("themeToggle")
-const circle = document.getElementById("progressCircle")
+const timezoneSelect=document.getElementById("timezone")
+const themeToggle=document.getElementById("themeToggle")
+const circle=document.getElementById("progressCircle")
 
 /* tick sound */
 
-const tick = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-clock-tick-1045.mp3")
+const tick=new Audio("https://assets.mixkit.co/sfx/preview/mixkit-clock-tick-1045.mp3")
 
-/* theme */
+/* auto theme */
 
-themeToggle.onclick = ()=>{
+if(window.matchMedia('(prefers-color-scheme: light)').matches){
+document.body.classList.add("light")
+}
 
+/* manual theme */
+
+themeToggle.onclick=()=>{
 document.body.classList.toggle("light")
-
 }
 
 /* flip animation */
@@ -27,11 +31,9 @@ if(previous[id]===value) return
 el.classList.add("flip")
 
 setTimeout(()=>{
-
 el.textContent=value
 el.classList.remove("flip")
-
-},250)
+},300)
 
 previous[id]=value
 
@@ -46,15 +48,11 @@ tick.play().catch(()=>{})
 let now
 
 if(timezoneSelect.value==="local"){
-
 now=new Date()
-
 }else{
-
 now=new Date(
 new Date().toLocaleString("en-US",{timeZone:timezoneSelect.value})
 )
-
 }
 
 let h=now.getHours()
@@ -96,8 +94,18 @@ checkAlarm(h,m)
 }
 
 setInterval(updateClock,1000)
-
 updateClock()
+
+/* keyboard shortcuts */
+
+document.addEventListener("keydown",(e)=>{
+
+if(e.key==="t") startTimer()
+if(e.key==="s") startStopwatch()
+if(e.key==="r") resetStopwatch()
+if(e.key==="d") document.body.classList.toggle("light")
+
+})
 
 /* alarm */
 
@@ -117,9 +125,7 @@ function checkAlarm(h,m){
 let current=h+":"+m
 
 if(alarmTime===current){
-
 alert("⏰ Alarm!")
-
 }
 
 }
@@ -143,12 +149,11 @@ document.getElementById("timerDisplay").textContent=
 seconds+" seconds"
 
 circle.style.strokeDashoffset=
-408-(408*(1-seconds/totalTime))
+408-(408*(seconds/totalTime))
 
 if(seconds<=0){
 
 clearInterval(timerInterval)
-
 alert("⏳ Timer Finished")
 
 }
@@ -174,16 +179,12 @@ updateStopwatch()
 }
 
 function stopStopwatch(){
-
 clearInterval(stopwatchInterval)
-
 }
 
 function resetStopwatch(){
-
 stopwatchTime=0
 updateStopwatch()
-
 }
 
 function updateStopwatch(){

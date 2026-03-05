@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,18 +32,18 @@
 
 <div class="clock">
 
-<div class="digit" id="h1"></div>
-<div class="digit" id="h2"></div>
+<div class="digit" id="h1">0</div>
+<div class="digit" id="h2">0</div>
 
 <div class="colon">:</div>
 
-<div class="digit" id="m1"></div>
-<div class="digit" id="m2"></div>
+<div class="digit" id="m1">0</div>
+<div class="digit" id="m2">0</div>
 
 <div class="colon">:</div>
 
-<div class="digit" id="s1"></div>
-<div class="digit" id="s2"></div>
+<div class="digit" id="s1">0</div>
+<div class="digit" id="s2">0</div>
 
 <div class="ampm" id="ampm">AM</div>
 
@@ -51,15 +52,19 @@
 <hr>
 
 <h3>Alarm</h3>
+
 <input type="time" id="alarmInput">
 <button onclick="setAlarm()">Set Alarm</button>
+
 <p id="alarmStatus"></p>
 
 <hr>
 
 <h3>Countdown Timer</h3>
+
 <input type="number" id="timerInput" placeholder="Seconds">
 <button onclick="startTimer()">Start</button>
+
 <p id="timerDisplay"></p>
 
 <svg width="150" height="150">

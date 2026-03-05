@@ -2,7 +2,7 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial;
+font-family:Arial, Helvetica, sans-serif;
 }
 
 body{
@@ -17,6 +17,8 @@ color:white;
 
 }
 
+/* glass neon container */
+
 .container{
 
 width:420px;
@@ -28,6 +30,10 @@ backdrop-filter:blur(15px);
 border-radius:20px;
 border:1px solid rgba(255,255,255,0.2);
 
+box-shadow:
+0 0 20px rgba(56,189,248,.2),
+0 0 60px rgba(56,189,248,.1);
+
 text-align:center;
 
 }
@@ -35,6 +41,8 @@ text-align:center;
 .controls{
 margin:15px 0;
 }
+
+/* clock */
 
 .clock{
 
@@ -63,35 +71,40 @@ background:#020617;
 
 border-radius:10px;
 
-transition:transform .5s;
+transform-style:preserve-3d;
+transition:transform .6s;
 
 }
 
 .digit.flip{
+transform:rotateX(180deg);
+}
 
-transform:rotateX(360deg);
+/* hover effect */
+
+.digit:hover{
+
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(0,0,0,.4);
 
 }
 
 .colon{
-
 font-size:36px;
-font-weight:bold;
-
 }
 
 .ampm{
-
 margin-left:8px;
-
 }
+
+/* date */
 
 .date{
-
 opacity:.8;
 margin-bottom:10px;
-
 }
+
+/* inputs */
 
 input,button,select{
 
@@ -104,31 +117,33 @@ border:none;
 }
 
 svg{
-
 margin-top:10px;
-
 }
 
-.light{
+/* progress animation */
 
+#progressCircle{
+transition:stroke-dashoffset .5s linear;
+}
+
+/* light theme */
+
+.light{
 background:linear-gradient(135deg,#e2e8f0,#cbd5f5);
 color:#111;
-
 }
 
 #stopwatch{
-
 font-size:22px;
 margin:8px 0;
-
 }
 
 hr{
-
 margin:20px 0;
 opacity:.3;
-
 }
+
+/* responsive */
 
 @media(max-width:600px){
 
