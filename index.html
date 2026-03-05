@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Flip Clock</h1>
+
+<div class="controls">
+
+<select id="timezone">
+<option value="local">Local</option>
+<option value="Asia/Kolkata">India</option>
+<option value="UTC">UTC</option>
+<option value="America/New_York">New York</option>
+<option value="Europe/London">London</option>
+</select>
+
+<button id="themeToggle">Toggle Theme</button>
+
+</div>
+
+<div class="date" id="date"></div>
+
+<div class="clock">
+
+<div class="digit" id="h1"></div>
+<div class="digit" id="h2"></div>
+
+<div class="colon">:</div>
+
+<div class="digit" id="m1"></div>
+<div class="digit" id="m2"></div>
+
+<div class="colon">:</div>
+
+<div class="digit" id="s1"></div>
+<div class="digit" id="s2"></div>
+
+<div class="ampm" id="ampm">AM</div>
+
+</div>
+
+<hr>
+
+<h3>Alarm</h3>
+<input type="time" id="alarmInput">
+<button onclick="setAlarm()">Set Alarm</button>
+<p id="alarmStatus"></p>
+
+<hr>
+
+<h3>Countdown Timer</h3>
+<input type="number" id="timerInput" placeholder="Seconds">
+<button onclick="startTimer()">Start</button>
+<p id="timerDisplay"></p>
+
+<svg width="150" height="150">
+
+<circle
+cx="75"
+cy="75"
+r="65"
+stroke="#334155"
+stroke-width="10"
+fill="none"
+/>
+
+<circle
+id="progressCircle"
+cx="75"
+cy="75"
+r="65"
+stroke="#38bdf8"
+stroke-width="10"
+fill="none"
+stroke-dasharray="408"
+stroke-dashoffset="408"
+/>
+
+</svg>
+
+<hr>
+
+<h3>Stopwatch</h3>
+
+<p id="stopwatch">00:00:00</p>
+
+<button onclick="startStopwatch()">Start</button>
+<button onclick="stopStopwatch()">Stop</button>
+<button onclick="resetStopwatch()">Reset</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
